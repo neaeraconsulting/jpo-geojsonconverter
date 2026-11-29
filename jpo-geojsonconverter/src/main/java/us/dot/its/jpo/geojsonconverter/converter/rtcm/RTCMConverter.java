@@ -364,7 +364,7 @@ public class RTCMConverter {
             JsonNode decodedMessage = message.getDecodedMessage();
             if (decodedMessage != null && decodedMessage.hasNonNull(TYPE)) {
                 int messageType = decodedMessage.get(TYPE).asInt();
-                return messageType >= 1071 && messageType <= 1077;
+                return messageType >= GPS_MSM_MIN_1071 && messageType <= GPS_MSM_MAX_1077;
             }
             log.warn("type missing from decoded message {}", message.getDecodedMessage());
             return false;
@@ -390,6 +390,10 @@ public class RTCMConverter {
         long utcMillis = convertGpsTimeOfWeekToEpochMillis(gpsWeek, tow);
         properties.setUtcTime(utcMillis);
     }
+
+    // GPS MSM message types range from 1071 (MSM1) to 1077 (MSM7)
+    private static final int GPS_MSM_MIN_1071 = 1071;
+    private static final int GPS_MSM_MAX_1077 = 1077;
 
     private static final Instant GPS_EPOCH = Instant.parse("1980-01-06T00:00:00Z");
     private static final long MILLIS_PER_GPS_WEEK = 604_800_000L; // 7 days in ms
@@ -509,9 +513,9 @@ public class RTCMConverter {
         // Must support GPS and one other constellation (GLONASS, Galileo, or BeiDou)
         //
         // MSM4 - 1074 (GPS), 1084 (GLONASS), 1094 (Galileo), 1104 (SBAS), 1114 (QZSS), 1124 (BeiDou)
-        // MSM5 - 1075, 1085, 1095, 1195, 1115, 1125
-        // MSM6 - 1076, 1086, 1096, 1196, 1116, 1126
-        // MSM7 - 1077, 1087, 1097, 1197, 1117, 1127
+        // MSM5 - 1075, 1085, 1095, 1105, 1115, 1125
+        // MSM6 - 1076, 1086, 1096, 1106, 1116, 1126
+        // MSM7 - 1077, 1087, 1097, 1107, 1117, 1127
         //
         // Groups should not be mixed.
         //
@@ -583,9 +587,9 @@ public class RTCMConverter {
     private final static int MSM6_GPS = 1076;
     private final static int MSM7_GPS = 1077;
     private final static Set<Integer> MSM4_TYPES = Set.of(MSM4_GPS, 1084, 1094, 1104, 1114, 1124);
-    private final static Set<Integer> MSM5_TYPES = Set.of(MSM5_GPS, 1085, 1095, 1195, 1115, 1125);
-    private final static Set<Integer> MSM6_TYPES = Set.of(MSM6_GPS, 1086, 1096, 1196, 1116, 1126);
-    private final static Set<Integer> MSM7_TYPES = Set.of(MSM7_GPS, 1087, 1097, 1197, 1117, 1127);
+    private final static Set<Integer> MSM5_TYPES = Set.of(MSM5_GPS, 1085, 1095, 1105, 1115, 1125);
+    private final static Set<Integer> MSM6_TYPES = Set.of(MSM6_GPS, 1086, 1096, 1106, 1116, 1126);
+    private final static Set<Integer> MSM7_TYPES = Set.of(MSM7_GPS, 1087, 1097, 1107, 1117, 1127);
 
     private boolean categorize(Set<Integer> category, Set<Integer> types) {
         Set<Integer> categorized = new LinkedHashSet<>(types);
