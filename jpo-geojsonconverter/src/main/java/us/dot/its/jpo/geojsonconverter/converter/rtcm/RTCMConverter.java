@@ -364,7 +364,7 @@ public class RTCMConverter {
             JsonNode decodedMessage = message.getDecodedMessage();
             if (decodedMessage != null && decodedMessage.hasNonNull(TYPE)) {
                 int messageType = decodedMessage.get(TYPE).asInt();
-                return messageType >= 1071 && messageType <= 1077;
+                return messageType >= GPS_MSM_MIN_1071 && messageType <= GPS_MSM_MAX_1077;
             }
             log.warn("type missing from decoded message {}", message.getDecodedMessage());
             return false;
@@ -390,6 +390,10 @@ public class RTCMConverter {
         long utcMillis = convertGpsTimeOfWeekToEpochMillis(gpsWeek, tow);
         properties.setUtcTime(utcMillis);
     }
+
+    // GPS MSM message types range from 1071 (MSM1) to 1077 (MSM7)
+    private static final int GPS_MSM_MIN_1071 = 1071;
+    private static final int GPS_MSM_MAX_1077 = 1077;
 
     private static final Instant GPS_EPOCH = Instant.parse("1980-01-06T00:00:00Z");
     private static final long MILLIS_PER_GPS_WEEK = 604_800_000L; // 7 days in ms
