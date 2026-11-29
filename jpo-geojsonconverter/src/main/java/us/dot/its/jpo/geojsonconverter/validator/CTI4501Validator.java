@@ -476,6 +476,7 @@ public class CTI4501Validator {
         LaneAttributes laneAttribs = lane.getLaneAttributes();
         LaneDirection directionalUse = laneAttribs != null ? laneAttribs.getDirectionalUse() : null;
         boolean isIngress = directionalUse != null && directionalUse.isIngressPath();
+        boolean isEgress = directionalUse != null && directionalUse.isEgressPath();
         LaneTypeAttributes laneTypeAttribs = laneAttribs != null ? laneAttribs.getLaneType() : null;
         boolean isBikeLane = false;
         boolean isVehicleLane = false;
@@ -499,7 +500,7 @@ public class CTI4501Validator {
                 ? TRACKED_VEHICLE_LANE : isCrosswalk ? CROSSWALK : isSidewalk ? SIDEWALK : isParking
                 ? PARKING : isMedian ? MEDIAN : isStriping ? STRIPING : UNKNOWN;
 
-        return new LaneDescription(laneId, laneType, isIngress);
+        return new LaneDescription(laneId, laneType, isIngress, isEgress);
     }
 
 

@@ -3,18 +3,29 @@ package us.dot.its.jpo.geojsonconverter.validator;
 import static us.dot.its.jpo.geojsonconverter.validator.LaneType.*;
 
 /**
- * Descriptive info for a lane for use by {@link CTI4501Validator}
+ * Descriptive info for a lane for use by {@link CTI4501Validator}.  A lane can be both
+ * ingress and egress (two-way), or neither (no travel).
  * @param laneId
  * @param laneType
- * @param isIngress
+ * @param isIngress directionalUse ingressPath bit is set
+ * @param isEgress directionalUse egressPath bit is set
  */
 public record LaneDescription(
         Long laneId,
         LaneType laneType,
-        boolean isIngress
+        boolean isIngress,
+        boolean isEgress
 ){
     public String ingressOrEgress() {
-        return isIngress ? "ingress" : "egress";
+        if (isIngress && isEgress) {
+            return "ingress and egress";
+        } else if (isIngress) {
+            return "ingress";
+        } else if (isEgress) {
+            return "egress";
+        } else {
+            return "no-travel";
+        }
     }
     public boolean isBikeLane(){
         return laneType == BIKE_LANE;

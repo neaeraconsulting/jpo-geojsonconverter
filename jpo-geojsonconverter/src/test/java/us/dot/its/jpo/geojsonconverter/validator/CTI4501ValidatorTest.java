@@ -595,11 +595,15 @@ public class CTI4501ValidatorTest {
 
     @Test
     public void testLaneDescription_IngressOrEgress() {
-        LaneDescription ingress = new LaneDescription(1L, LaneType.VEHICLE_LANE, true);
-        LaneDescription egress = new LaneDescription(2L, LaneType.VEHICLE_LANE, false);
+        LaneDescription ingress = new LaneDescription(1L, LaneType.VEHICLE_LANE, true, false);
+        LaneDescription egress = new LaneDescription(2L, LaneType.VEHICLE_LANE, false, true);
+        LaneDescription both = new LaneDescription(3L, LaneType.VEHICLE_LANE, true, true);
+        LaneDescription neither = new LaneDescription(4L, LaneType.MEDIAN, false, false);
 
         assertThat(ingress.ingressOrEgress(), equalTo("ingress"));
         assertThat(egress.ingressOrEgress(), equalTo("egress"));
+        assertThat(both.ingressOrEgress(), equalTo("ingress and egress"));
+        assertThat(neither.ingressOrEgress(), equalTo("no-travel"));
     }
 
     @Test
