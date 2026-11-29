@@ -513,9 +513,9 @@ public class RTCMConverter {
         // Must support GPS and one other constellation (GLONASS, Galileo, or BeiDou)
         //
         // MSM4 - 1074 (GPS), 1084 (GLONASS), 1094 (Galileo), 1104 (SBAS), 1114 (QZSS), 1124 (BeiDou)
-        // MSM5 - 1075, 1085, 1095, 1195, 1115, 1125
-        // MSM6 - 1076, 1086, 1096, 1196, 1116, 1126
-        // MSM7 - 1077, 1087, 1097, 1197, 1117, 1127
+        // MSM5 - 1075, 1085, 1095, 1105, 1115, 1125
+        // MSM6 - 1076, 1086, 1096, 1106, 1116, 1126
+        // MSM7 - 1077, 1087, 1097, 1107, 1117, 1127
         //
         // Groups should not be mixed.
         //
@@ -587,9 +587,9 @@ public class RTCMConverter {
     private final static int MSM6_GPS = 1076;
     private final static int MSM7_GPS = 1077;
     private final static Set<Integer> MSM4_TYPES = Set.of(MSM4_GPS, 1084, 1094, 1104, 1114, 1124);
-    private final static Set<Integer> MSM5_TYPES = Set.of(MSM5_GPS, 1085, 1095, 1195, 1115, 1125);
-    private final static Set<Integer> MSM6_TYPES = Set.of(MSM6_GPS, 1086, 1096, 1196, 1116, 1126);
-    private final static Set<Integer> MSM7_TYPES = Set.of(MSM7_GPS, 1087, 1097, 1197, 1117, 1127);
+    private final static Set<Integer> MSM5_TYPES = Set.of(MSM5_GPS, 1085, 1095, 1105, 1115, 1125);
+    private final static Set<Integer> MSM6_TYPES = Set.of(MSM6_GPS, 1086, 1096, 1106, 1116, 1126);
+    private final static Set<Integer> MSM7_TYPES = Set.of(MSM7_GPS, 1087, 1097, 1107, 1117, 1127);
 
     private boolean categorize(Set<Integer> category, Set<Integer> types) {
         Set<Integer> categorized = new LinkedHashSet<>(types);
