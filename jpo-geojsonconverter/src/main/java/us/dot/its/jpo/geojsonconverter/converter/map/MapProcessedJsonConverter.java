@@ -360,20 +360,19 @@ public class MapProcessedJsonConverter
                     continue;
 
                 for (Connection connection : lane.getConnectsTo()) {
-                    ConnectingLanesProperties laneProps = new ConnectingLanesProperties();
-                    laneProps.setIngressLaneId(lane.getLaneID() != null ? (int) lane.getLaneID().getValue() : null);
-                    laneProps.setEgressLaneId(connection.getConnectingLane().getLane() != null
-                            ? (int) connection.getConnectingLane().getLane().getValue()
-                            : null);
-                    laneProps.setSignalGroupId(
-                            connection.getSignalGroup() != null ? (int) connection.getSignalGroup().getValue() : null);
-
                     if (connection.getConnectingLane() == null || connection.getConnectingLane().getLane() == null) {
                         // skip if connecting lane is null, avoid NPE
                         continue;
                     }
 
                     int targetLaneId = (int) connection.getConnectingLane().getLane().getValue();
+
+                    ConnectingLanesProperties laneProps = new ConnectingLanesProperties();
+                    laneProps.setIngressLaneId(laneId);
+                    laneProps.setEgressLaneId(targetLaneId);
+                    laneProps.setSignalGroupId(
+                            connection.getSignalGroup() != null ? (int) connection.getSignalGroup().getValue() : null);
+
                     GenericLane targetLane = laneById.get(targetLaneId);
                     if (targetLane == null) {
                         // skip if target lane is null, avoid NPE

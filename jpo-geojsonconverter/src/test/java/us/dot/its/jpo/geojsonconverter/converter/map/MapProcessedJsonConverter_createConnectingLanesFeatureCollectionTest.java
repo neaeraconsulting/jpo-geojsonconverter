@@ -104,6 +104,21 @@ public class MapProcessedJsonConverter_createConnectingLanesFeatureCollectionTes
         assertEquals(2, collection.getFeatures().length);
     }
 
+    @Test
+    public void testConnectionsMissingConnectingLane_SkippedWithoutException() {
+        // A connection with no connectingLane, and one with no connectingLane.lane, are skipped.
+        GenericLane laneO = lane(15, true, false, new double[] {39.0, -105.0}, new double[] {39.0, -104.0}, 16);
+        GenericLane laneP = lane(16, false, true, new double[] {39.0, -104.0001}, new double[] {39.0, -106.0});
+        laneO.getConnectsTo().add(0, new Connection());
+        Connection noLaneId = new Connection();
+        noLaneId.setConnectingLane(new ConnectingLane());
+        laneO.getConnectsTo().add(1, noLaneId);
+
+        ConnectingLanesFeature<LineString> feature = getOnlyFeature(laneO, laneP);
+        assertEquals(15, feature.getProperties().getIngressLaneId());
+        assertEquals(16, feature.getProperties().getEgressLaneId());
+    }
+
     // ============================================
     // Helper methods
     // ============================================
